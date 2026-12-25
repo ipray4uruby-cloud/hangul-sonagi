@@ -112,6 +112,22 @@ h1,h2,h3,b,.cute{font-family:var(--f-cute);font-weight:400}
 .field{position:relative;flex:1 1 auto;min-height:170px;border-radius:18px;overflow:hidden;background:linear-gradient(#8fd2ff,#e3f5ff 78%)}
 .sky-cloud{position:absolute;top:2px;left:50%;width:118px;transform:translateX(-50%);animation:cloudMove 9s ease-in-out infinite;pointer-events:none}
 @keyframes cloudMove{0%,100%{margin-left:-70px}50%{margin-left:70px}}
+/* Weather: the sky dims a step for each wilted flower and clears again; colours sit behind the word drops */
+.weather{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(#5b6a92,#a9b5cf 80%);transition:opacity 1s}
+.field[data-gloom="1"] .weather{opacity:.18}
+.field[data-gloom="2"] .weather{opacity:.36}
+.field[data-gloom="3"] .weather{opacity:.55}
+.field[data-gloom="4"] .weather{opacity:.72}
+.rain{position:absolute;inset:0 0 34px;pointer-events:none;opacity:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='120'%3E%3Cg stroke='%23eaf4ff' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M14 8l-5 20M52 30l-5 20M80 2l-5 20M30 66l-5 20M70 80l-5 20M8 98l-4 16'/%3E%3C/g%3E%3C/svg%3E");transition:opacity .8s}
+.field[data-gloom="4"] .rain{opacity:.6;animation:rainfall .9s linear infinite}
+@keyframes rainfall{to{background-position:-30px 120px}}
+.sky-cloud{transition:filter 1s}
+.field[data-gloom="2"] .sky-cloud:not(.boss){filter:brightness(.93)}
+.field[data-gloom="3"] .sky-cloud:not(.boss){filter:brightness(.85)}
+.field[data-gloom="4"] .sky-cloud:not(.boss){filter:brightness(.76)}
+.arc{position:absolute;left:50%;top:34px;bottom:30px;width:min(88%,420px);transform:translateX(-50%) scale(.9);transform-origin:50% 100%;opacity:0;pointer-events:none;transition:opacity .6s,transform .9s cubic-bezier(.2,1.3,.4,1)}
+.arc svg{display:block;width:100%;height:100%}
+.field.clear .arc{opacity:.85;transform:translateX(-50%)}
 #drops{position:absolute;left:0;right:0;top:0;bottom:34px}
 .drop{position:absolute;left:0;top:0;will-change:transform;display:flex;flex-direction:column;align-items:center;padding:4px 13px 3px;border-radius:999px;background:var(--dc);border:3px solid #fff;box-shadow:0 4px 0 #2e29501f,inset 0 -4px 0 #00000010;white-space:nowrap;z-index:3}
 .drop::before{content:"";position:absolute;top:5px;left:10px;width:8px;height:5px;border-radius:50%;background:#ffffffb0;transform:rotate(-25deg)}
@@ -242,7 +258,7 @@ h1,h2,h3,b,.cute{font-family:var(--f-cute);font-weight:400}
       <div class="htext">
         <span class="tag">휴대폰 체험판</span>
         <h1>한글 <span>소나기</span></h1>
-        <p>구름이 떨어뜨리는 낱말을 쳐서 톡톡 터뜨려요! 노란 키를 따라 누르면 돼요.
+        <p>구름이 떨어뜨리는 단어를 쳐서 톡톡 터뜨려요! 노란 키를 따라 누르면 돼요.
           <span class="en">Type the falling words before they splash the flowers. Just follow the yellow key.</span></p>
       </div>
 
@@ -283,6 +299,9 @@ h1,h2,h3,b,.cute{font-family:var(--f-cute);font-weight:400}
       <div class="stat combo"><small>콤보</small><b id="hudCombo">0</b></div>
     </header>
     <div class="field" id="field">
+      <div class="weather"></div>
+      <div class="rain"></div>
+      <div class="arc" aria-hidden="true"><svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMax meet"><g fill="none" stroke-width="13"><path d="M10 200a190 190 0 0 1 380 0" stroke="#ff7d8f"/><path d="M23 200a177 177 0 0 1 354 0" stroke="#ffb066"/><path d="M36 200a164 164 0 0 1 328 0" stroke="#ffe07a"/><path d="M49 200a151 151 0 0 1 302 0" stroke="#7fdca8"/><path d="M62 200a138 138 0 0 1 276 0" stroke="#79bdff"/><path d="M75 200a125 125 0 0 1 250 0" stroke="#b3a2ff"/></g></svg></div>
       <div class="sky-cloud" id="skyCloud"></div>
       <div id="drops"></div>
       <div class="ground" id="ground"></div>
@@ -440,9 +459,9 @@ const EASY=P('물:water|밥:rice · meal|집:house · home|책:book|꽃:flower|�
 const MID=P('학교:school|친구:friend|가족:family|사람:person|이름:name|시간:time|오늘:today|내일:tomorrow|아침:morning · breakfast|우유:milk|커피:coffee|사과:apple|김치:kimchi|가방:bag|모자:hat|우산:umbrella|시계:clock · watch|날씨:weather|바다:sea|나무:tree|하늘:sky|여행:travel|노래:song|음악:music|버스:bus|기차:train|병원:hospital|공원:park');
 const HARD=P('사회:society|문화:culture|경제:economy|환경:environment|교육:education|정보:information|원인:cause|결과:result|변화:change|의견:opinion|이유:reason|증가:increase|감소:decrease|기술:technology|과학:science|습관:habit|목표:goal|노력:effort|정부:government|갈등:conflict|세대:generation|인구:population|소통:communication|전통:tradition|미래:future|효과:effect|지역:region|도시:city');
 const STAGES=[
-  {id:'easy',n:1,ko:'쉬움',en:'Easy',sub:'한 글자 낱말 · One-syllable words',pool:EASY,goal:8,maxOn:2,gap:4.2,speed:1,sc:'var(--mint)'},
-  {id:'mid',n:2,ko:'보통',en:'Normal',sub:'TOPIK I 낱말 · TOPIK I words',pool:MID,goal:10,maxOn:2,gap:3.6,speed:.9,sc:'var(--blue)'},
-  {id:'hard',n:3,ko:'도전',en:'Challenge',sub:'TOPIK II 낱말 · TOPIK II words',pool:HARD,goal:12,maxOn:3,gap:3.2,speed:.8,sc:'var(--lav)'}
+  {id:'easy',n:1,ko:'쉬움',en:'Easy',sub:'한 글자 단어 · One-syllable words',pool:EASY,goal:8,maxOn:2,gap:4.2,speed:1,sc:'var(--mint)'},
+  {id:'mid',n:2,ko:'보통',en:'Normal',sub:'TOPIK I 어휘 · TOPIK I words',pool:MID,goal:10,maxOn:2,gap:3.6,speed:.9,sc:'var(--blue)'},
+  {id:'hard',n:3,ko:'도전',en:'Challenge',sub:'TOPIK II 어휘 · TOPIK II words',pool:HARD,goal:12,maxOn:3,gap:3.2,speed:.8,sc:'var(--lav)'}
 ];
 const STAGE=id=>STAGES.find(s=>s.id===id)||STAGES[0];
 const KB_NAME={cji:'천지인',qwerty:'쿼티'};
@@ -610,6 +629,8 @@ const G={running:false,paused:false,st:null,kb:'cji',items:[],taps:[],shift:fals
   popped:0,ok:0,bad:0,elapsed:0,spawnT:0,bag:[],raf:0,last:0,target:null,timers:[]};
 const later=(fn,ms)=>{G.timers.push(setTimeout(fn,ms));};
 
+// The sky dims one step for each wilted flower and clears with a rainbow at the end.
+const renderSky=()=>{elField.dataset.gloom=Math.max(0,Math.min(4,MAX_LIVES-G.lives));};
 let sayTimer=0;
 function say(text,mood='happy',ms=1300){
   const b=$('#bubble');b.textContent=text;b.classList.add('on');
@@ -633,7 +654,7 @@ function begin(){
   const st=STAGE(S.stage);
   Object.assign(G,{running:false,paused:false,st,kb:S.kb,items:[],taps:[],shift:false,score:0,combo:0,maxCombo:0,lives:MAX_LIVES,
     popped:0,ok:0,bad:0,elapsed:0,spawnT:.6,bag:[],last:0,target:null});
-  elDrops.innerHTML='';elFlash.innerHTML='';
+  elDrops.innerHTML='';elFlash.innerHTML='';elField.classList.remove('clear');renderSky();
   elGround.innerHTML=Array.from({length:MAX_LIVES},(_,i)=>flowerEl(i)).join('');
   $('#skyCloud').innerHTML=cloudSVG();$('#buddyFace').innerHTML=mascot();
   $('#hudStage').textContent=`${st.ko} · ${KB_NAME[G.kb]}`;
@@ -727,6 +748,7 @@ const MISS_LINES=['괜찮아요!','천천히~','다시 해 봐요!','할 수 있
 function miss(it){
   G.lives--;G.combo=0;
   const f=elGround.children[G.lives];if(f)f.classList.add('wilt');
+  renderSky();
   removeItem(it,'crash');
   if(G.taps.length&&isPre(G.taps,it.C)&&!G.items.some(o=>isPre(G.taps,o.C)))G.taps=[];
   sfx.miss();vib(60);say(MISS_LINES[Math.floor(Math.random()*MISS_LINES.length)],'sad');
@@ -830,7 +852,7 @@ function guideHTML(kb){
     </ul>`;
 }
 function openGuide(mode){
-  const tip='<p class="tipline">노란 키를 따라 누르면 낱말이 톡! 터져요.<span class="en">Follow the yellow key and the word pops.</span></p>';
+  const tip='<p class="tipline">노란 키를 따라 누르면 단어가 톡! 터져요.<span class="en">Follow the yellow key and the word pops.</span></p>';
   if(mode==='game'){
     if(!G.running||G.paused)return;
     G.paused=true;
@@ -851,7 +873,8 @@ function finish(win){
     grade:grade&&(!prev.grade||GRADE_RANK[grade]>GRADE_RANK[prev.grade])?grade:prev.grade};
   save();
   win?sfx.clear():sfx.over();
-  setTimeout(()=>{cancelAnimationFrame(G.raf);showResult({win,stars,grade,acc,isBest});if(win)confetti();},win?700:900);
+  if(win){elField.dataset.gloom=0;elField.classList.add('clear');}
+  later(()=>{cancelAnimationFrame(G.raf);showResult({win,stars,grade,acc,isBest});if(win)confetti();},win?1600:900);
 }
 function showResult(r){
   const st=G.st,next=STAGES[STAGES.indexOf(st)+1],other=G.kb==='cji'?'qwerty':'cji';
@@ -861,7 +884,7 @@ function showResult(r){
     ${r.win?`<div class="bigstars">${[1,2,3].map(i=>starSVG(i<=r.stars)).join('')}</div>`:''}
     ${r.grade?`<div class="gradeline"><div class="stamp">${r.grade}</div>${r.isBest?'<span class="newbest">최고 기록</span>':''}</div>`:''}
     <div class="stats">
-      <div><small>터뜨린 낱말</small><b>${G.popped} / ${st.goal}</b></div>
+      <div><small>터뜨린 단어</small><b>${G.popped} / ${st.goal}</b></div>
       <div><small>정확도</small><b>${pct}%</b></div>
       <div><small>최고 콤보</small><b>${G.maxCombo}</b></div>
       <div><small>점수</small><b>${G.score}</b></div>
@@ -969,6 +992,5 @@ const start=d=>{if(d&&d.best)S=mergeSave(d);renderHome();};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
-
 </body>
 </html>
