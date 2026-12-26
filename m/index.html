@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>한글 소나기 휴대폰판</title>
-<meta name="claude:search" content="A cute Hangul typing game for phones: words rain from a cloud and you type them before they splash the flower garden. Pick an on-screen Cheonjiin or QWERTY (Dubeolsik) keyboard and play five short word sets for TOPIK and a taste of the Q53 graph writing on a manuscript grid, with the next key lit up and a recipe for each syllable. A light, Venezia-style word-rain game for Korean learners.">
+<meta name="claude:search" content="A cute Hangul typing game for phones: words rain from a cloud and you type them before they splash the flower garden. Pick an on-screen Cheonjiin or QWERTY (Dubeolsik) keyboard and play four short word sets for TOPIK and a taste of the Q53 graph writing on a manuscript grid, with the next key lit up and a recipe for each syllable. A light, Venezia-style word-rain game for Korean learners.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -334,6 +334,9 @@ h1,h2,h3,b,.cute{font-family:var(--f-cute);font-weight:400}
 .dex-n .bar{flex:1;height:12px;background:var(--mint-s)}
 .dex-group{display:flex;flex-direction:column;gap:8px}
 .stg .disc.s{font-size:16px}
+.sgrp{margin:6px 2px 0;font-size:17px}
+.sgrp:first-child{margin-top:0}
+.sgrp small{font-family:var(--f-body);font-size:12px;color:var(--ink-2)}
 .paper{flex:1 1 auto;min-height:170px;background:#fffdf8;border-radius:18px;box-shadow:inset 0 0 0 2px #f6dcc3;padding:10px 12px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
 .paper-h{display:flex;align-items:center;gap:8px}
 .paper-h b{flex:1;font-size:16px;line-height:1.2;word-break:keep-all}
@@ -399,13 +402,13 @@ h1,h2,h3,b,.cute{font-family:var(--f-cute);font-weight:400}
       </section>
 
       <section class="pick">
-        <h2>단계 고르기 <small>Level</small></h2>
+        <h2>연습 고르기 <small>Practice</small></h2>
         <div class="stages" id="stageList"></div>
       </section>
 
       <button class="btn big primary" id="startBtn" type="button">시작하기</button>
       <div class="setrow" id="homeToggles"></div>
-      <a class="pclink" href="../">컴퓨터에서는 PC판으로 더 많이 연습해요 → <small>PC version</small></a>
+      <a class="pclink" href="../">컴퓨터에서 더 많이 연습할 수 있어요 → <small>PC version</small></a>
       <p class="foot">기록은 이 브라우저에 저장돼요. Progress is saved in this browser.</p>
       <footer class="credit"><b>한국어교육을 위한 에듀테크 스터디</b><span class="by"><span class="lab">기획·제작</span><span class="nw">성균관대학교 국어국문학과</span><span class="nw">함미영 (ipray4u@skku.edu)</span></span></footer>
     </div>
@@ -585,18 +588,16 @@ const cloudSVG=()=>`<svg viewBox="0 0 204 110" aria-hidden="true"><g fill="#e4f2
 
 /* ================= Content: TOPIK nouns, short ones first ================= */
 const P=s=>s.split('|').map(x=>{const i=x.indexOf(':');return [x.slice(0,i),x.slice(i+1)];});
-const EASY=P('물:water|밥:rice · meal|집:house · home|책:book|꽃:flower|비:rain|눈:snow · eye|산:mountain|차:tea · car|옷:clothes|문:door|돈:money|해:sun|달:moon|별:star|길:road · way|약:medicine|방:room|국:soup|빵:bread|표:ticket|맛:taste|강:river|봄:spring|밤:night');
 const T1=P('사람:person|친구:friend|가족:family|학생:student|선생님:teacher|이름:name|어머니:mother|아버지:father|엄마:mom|아빠:dad|동생:younger sibling|아이:child|남자:man|여자:woman|부모님:parents|형:older brother (for men)|오빠:older brother (for women)|누나:older sister (for men)|언니:older sister (for women)|손님:guest · customer|남편:husband|아내:wife');
 const T5=P('음식:food|밥:rice · meal|물:water|커피:coffee|우유:milk|빵:bread|과일:fruit|사과:apple|김치:kimchi|불고기:bulgogi|비빔밥:bibimbap|라면:ramyeon|고기:meat|생선:fish|야채:vegetables|국:soup|차:tea · car|주스:juice|맥주:beer|케이크:cake|맛:taste|메뉴:menu');
 const U1=P('사회:society|문화:culture|정부:government|정책:policy|제도:system|법:law|국민:the people|시민:citizen|개인:individual|세대:generation|노인:the elderly|청소년:teenagers|인구:population|고령화:population aging|저출산:low birth rate|갈등:conflict|관계:relationship|역할:role|권리:right|의무:duty|지역:region|도시:city');
 const U3=P('환경:environment|자연:nature|자원:resources|에너지:energy|기후:climate|오염:pollution|쓰레기:trash|재활용:recycling|기술:technology|과학:science|연구:research|정보:information|인터넷:internet|개발:development|동물:animal|식물:plant|지구:the Earth|온도:temperature|미래:future|발명:invention');
 // Same names and word lists as the PC version; the phone trial keeps two sets per level.
 const STAGES=[
-  {id:'easy',n:1,ko:'한 글자 단어',en:'One-syllable words',sub:'쉬움 · Easy',pool:EASY,goal:10,maxOn:2,gap:4.2,speed:1,sc:'var(--mint)'},
-  {id:'t1',n:2,ko:'사람 · 가족',en:'People & family',sub:'TOPIK I 대비 어휘',pool:T1,goal:10,maxOn:2,gap:3.6,speed:.9,sc:'var(--pink)'},
-  {id:'t5',n:3,ko:'음식',en:'Food',sub:'TOPIK I 대비 어휘',pool:T5,goal:10,maxOn:2,gap:3.6,speed:.9,sc:'var(--pink)'},
-  {id:'u1',n:4,ko:'사회',en:'Society',sub:'TOPIK II 대비 어휘',pool:U1,goal:10,maxOn:2,gap:3.8,speed:1.05,sc:'var(--lav)'},
-  {id:'u3',n:5,ko:'환경 · 과학',en:'Environment & science',sub:'TOPIK II 대비 어휘',pool:U3,goal:10,maxOn:2,gap:3.8,speed:1.05,sc:'var(--lav)'}
+  {id:'t1',n:1,lv:'I',ko:'사람 · 가족',en:'People & family',pool:T1,goal:10,maxOn:2,gap:5,speed:1.4,sc:'var(--pink)'},
+  {id:'t5',n:2,lv:'I',ko:'음식',en:'Food',pool:T5,goal:10,maxOn:2,gap:5,speed:1.35,sc:'var(--pink)'},
+  {id:'u1',n:3,lv:'II',ko:'사회',en:'Society',pool:U1,goal:10,maxOn:2,gap:4.6,speed:1.2,sc:'var(--lav)'},
+  {id:'u3',n:4,lv:'II',ko:'환경 · 과학',en:'Environment & science',pool:U3,goal:10,maxOn:2,gap:4.6,speed:1.2,sc:'var(--lav)'}
 ];
 const ALL_WORDS=[...new Map(STAGES.flatMap(x=>x.pool).map(e=>[e[0],e])).values()];
 const STAGE=id=>STAGES.find(s=>s.id===id)||STAGES[0];
@@ -620,10 +621,10 @@ const PASTEL=['#ffd7e6','#c8f3e1','#fff1b3','#e4dcff','#ffe0cb','#cfe7ff'];
 /* ================= Save ================= */
 const SAVE_KEY='hangul-sonagi-mobile-v1';
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
-const fresh=()=>({kb:'cji',stage:'easy',best:{},seen:{},words:{},coins:0,xp:0,owned:[],equip:{acc:'none',theme:'sky'},w53:{},settings:{music:true,sound:true,hint:true}});
+const fresh=()=>({kb:'cji',stage:'t1',best:{},seen:{},words:{},coins:0,xp:0,owned:[],equip:{acc:'none',theme:'sky'},w53:{},settings:{music:true,sound:true,hint:true}});
 function mergeSave(d){
   const f=fresh();if(!d||typeof d!=='object')return f;
-  const stage=d.stage==='w53'||STAGES.some(x=>x.id===d.stage)?d.stage:'easy';
+  const stage=d.stage==='w53'||STAGES.some(x=>x.id===d.stage)?d.stage:'t1';
   return {...f,...d,stage,best:{...(d.best||{})},words:{...(d.words||{})},w53:{...(d.w53||{})},owned:[...(d.owned||[])],equip:{...f.equip,...(d.equip||{})},seen:{...(d.seen||{})},settings:{...f.settings,...(d.settings||{})}};
 }
 let S=mergeSave(store.get(SAVE_KEY,null));
@@ -1118,7 +1119,7 @@ function openDex(){
   const got=wordCount(),all=ALL_WORDS.length;
   showModal(sheet('단어 도감','',`<div class="dex-n"><b>${got}<small> / ${all}</small></b><div class="bar"><i style="width:${got/all*100}%"></i></div></div>
     <p class="q-note">게임에서 맞힌 단어가 여기에 모여요. 숫자는 맞힌 횟수예요. Words you typed are collected here.</p>`
-    +STAGES.map(st=>`<div class="dex-group"><h3>${st.ko} <span>${st.pool.filter(e=>S.words[e[0]]).length} / ${st.pool.length}</span></h3><div class="words">${st.pool.map((e,i)=>{const c=S.words[e[0]];
+    +STAGES.map(st=>`<div class="dex-group"><h3>${st.ko} <span>TOPIK ${st.lv} · ${st.pool.filter(e=>S.words[e[0]]).length} / ${st.pool.length}</span></h3><div class="words">${st.pool.map((e,i)=>{const c=S.words[e[0]];
       return `<span class="wchip${c?' got':''}" style="--c:${PASTEL[i%PASTEL.length]}"><b>${esc(e[0])}</b><small>${esc(e[1])}</small>${c?`<span class="cnt">${c}</span>`:''}</span>`;}).join('')}</div></div>`).join('')));
 }
 
@@ -1328,10 +1329,10 @@ function renderHome(){
   $('#kbNote').innerHTML=KB_NOTE[S.kb].replace(/ㆍ/g,DOT_HTML);
   $('#stageList').innerHTML=STAGES.map(st=>{
     const b=S.best[S.kb+':'+st.id];
-    return `<button class="stg" type="button" data-stage="${st.id}" aria-pressed="${S.stage===st.id}" style="--sc:${st.sc}">
-      <span class="disc">${st.n}</span><span class="st-t"><b>${st.ko}</b><small>${st.en}</small><small>${st.sub} · ${st.goal}개</small></span>
+    return (STAGES.find(x=>x.lv===st.lv)===st?`<h3 class="sgrp">TOPIK ${st.lv} 대비 어휘 <small>TOPIK ${st.lv} practice words</small></h3>`:'')+`<button class="stg" type="button" data-stage="${st.id}" aria-pressed="${S.stage===st.id}" style="--sc:${st.sc}">
+      <span class="disc">${st.n}</span><span class="st-t"><b>${st.ko}</b><small>${st.en}</small></span>
       <span class="stars" aria-label="별 ${b?b.stars:0}개">${[1,2,3].map(i=>starSVG(b&&i<=b.stars)).join('')}</span></button>`;
-  }).join('')+`<button class="stg" type="button" data-stage="w53" aria-pressed="${S.stage==='w53'}" style="--sc:var(--peach)"><span class="disc s">53</span><span class="st-t"><b>53번 쓰기 맛보기</b><small class="en">Q53 graph writing</small><small>원고지에 따라 쓰기 · ${wn}/${Q53.parts.length}문장</small></span><span class="stars" aria-label="별 ${wst}개">${[1,2,3].map(i=>starSVG(i<=wst)).join('')}</span></button>`;
+  }).join('')+`<h3 class="sgrp">53번 쓰기 맛보기 <small>Q53 graph writing</small></h3><button class="stg" type="button" data-stage="w53" aria-pressed="${S.stage==='w53'}" style="--sc:var(--peach)"><span class="disc s">53</span><span class="st-t"><b>원고지에 따라 쓰기</b><small>Trace a model answer · ${wn}/${Q53.parts.length}문장</small></span><span class="stars" aria-label="별 ${wst}개">${[1,2,3].map(i=>starSVG(i<=wst)).join('')}</span></button>`;
   $('#homeToggles').innerHTML=togHTML('music','음악','Music')+togHTML('sound','효과음','Sound')+togHTML('hint','힌트','Hints');
 }
 
