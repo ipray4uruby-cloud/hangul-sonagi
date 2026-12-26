@@ -399,7 +399,6 @@ h1,h2,h3,b,.btn,.cute{font-family:var(--f-cute);font-weight:400}
 .qcard{border:0;text-align:left;background:var(--card);border-radius:18px;padding:14px 16px;cursor:pointer;display:flex;flex-direction:column;gap:4px;box-shadow:0 2px 0 var(--line),0 10px 30px #3d9bff14;min-width:0;transition:transform .12s}
 .qcard:hover{transform:translateY(-2px)}
 .qk{align-self:flex-start;font-family:var(--f-cute);font-size:12px;border-radius:99px;padding:1px 9px}
-.qk.topik{background:var(--pink-s);color:#c2386b}
 .qk.hoi{background:var(--mint-s);color:#178a60}
 .qcard b{font-size:17px;line-height:1.25}
 .qcard small{color:var(--ink-2);font-size:12px}
@@ -1921,7 +1920,7 @@ function startWrite(q){
   W.ghost=layoutGrid(q.answer);W.keys=keysOf(q.answer);
   $('#home').hidden=true;$('#game').hidden=true;elW.hidden=false;elW.scrollTop=0;
   $('#wTitle').textContent=q.title;
-  $('#wSub').textContent=`${W_MODE[W.mode].ko} · ${W_VIEW[W.view].ko} · ${q.kind==='topik'?'TOPIK':'호이 연습'}`;
+  $('#wSub').textContent=`${W_MODE[W.mode].ko} · ${W_VIEW[W.view].ko} · 호이 연습`;
   $('#wCountL').textContent=W.mode==='grid'?'원고지 칸':'글자 수';
   $('#wQ').innerHTML=questionHTML(q);
   setWQ(S.settings.wShowQ==='on');
@@ -2149,7 +2148,7 @@ function rulesHTML(act){
   return `<div><h2>원고지 쓰는 법</h2><div class="sub">TOPIK 53번 답안은 원고지에 써요. 이 게임은 아래 규칙대로 칸을 채워 줘요.</div></div>
   <ol class="rules">
     <li><b>글을 시작할 때 첫 칸은 비워요.</b> 띄어쓰기도 한 칸이에요.<span class="en">Leave the first cell empty. A space takes one cell.</span>${ex('유학생 수는 증가',9)}</li>
-    <li><b>숫자와 영어 소문자는 한 칸에 두 자씩</b>, 영어 대문자는 한 칸에 한 자씩 써요.<span class="en">Digits and lowercase letters: two per cell. Capitals: one per cell.</span>${ex('2019년 340만 명',10)}${ex('SNS를 통한',8)}</li>
+    <li><b>숫자와 영어 소문자는 한 칸에 두 자씩</b>, 영어 대문자는 한 칸에 한 자씩 써요.<span class="en">Digits and lowercase letters: two per cell. Capitals: one per cell.</span>${ex('2024년 20만 명',10)}${ex('SNS를 통한',8)}</li>
     <li><b>문장 부호도 한 칸에 하나.</b> 온점(.)과 반점(,) 뒤에는 칸을 비우지 않고 바로 써요.<span class="en">One mark per cell. No empty cell after a period or comma.</span>${ex('증가하였다. 이를',10)}</li>
     <li><b>줄 끝에서 띄어 써야 하면</b> 다음 줄 첫 칸을 비우지 않아요(∨ 표시).<span class="en">A space at the end of a line is not carried to the next line.</span>${ex('유학생 수는 크게 늘었다',7)}</li>
     <li><b>온점·반점이 줄 첫 칸에 오게 되면</b> 앞줄 마지막 칸에 글자와 함께 써요.<span class="en">A period that would start a line shares the last cell above.</span>${ex('증가하였기 때문이다.',11)}</li>
@@ -2162,7 +2161,7 @@ function rulesHTML(act){
 /* --- home tab --- */
 function qCard(q){
   const best=S.w53[q.id],len=layoutGrid(q.answer).length;
-  return `<button class="qcard" type="button" data-q="${q.id}"><span class="qk ${q.kind}">${q.kind==='topik'?'TOPIK 기출':'호이 연습'}</span><b>${esc(q.title)}</b><small>${esc(q.org)} · 모범 답안 ${len}칸</small>
+  return `<button class="qcard" type="button" data-q="${q.id}"><span class="qk ${q.kind}">호이 연습</span><b>${esc(q.title)}</b><small>${esc(q.org)} · 모범 답안 ${len}칸</small>
     <span class="stars">${[1,2,3].map(i=>starSVG(best&&best.stars>=i)).join('')}</span>
     ${best?`<span class="qbest">${best.grade} · ${fmtTime(best.time)} · ${best.kpm}타/분 · ${best.n}번 씀</span>`:'<span class="qbest new">처음 도전해 보세요</span>'}</button>`;
 }
@@ -2187,7 +2186,7 @@ function renderWriteTab(){
 function openQBrief(q){
   briefQ=q;
   const best=S.w53[q.id];
-  showModal(`<div><span class="qk ${q.kind}">${q.kind==='topik'?'TOPIK 기출':'호이 연습'}</span><h2 style="margin-top:6px">${esc(q.title)}</h2><div class="sub">53번 그래프 설명 · 모범 답안 ${layoutGrid(q.answer).length}칸</div></div>
+  showModal(`<div><span class="qk ${q.kind}">호이 연습</span><h2 style="margin-top:6px">${esc(q.title)}</h2><div class="sub">53번 그래프 설명 · 모범 답안 ${layoutGrid(q.answer).length}칸</div></div>
     ${questionHTML(q)}
     <div class="facts"><span>${W_MODE[S.settings.wMode].ko}</span><span>${W_VIEW[S.settings.wView].ko}</span><span>문제 ${S.settings.wShowQ==='on'?'같이 보기':'숨기기'}</span>${best?`<span>최고 ${best.grade} · ${fmtTime(best.time)}</span>`:''}</div>
     <p class="lockmsg">쓰는 방식은 '53번 쓰기' 탭에서 바꿀 수 있어요.</p>
